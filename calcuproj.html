@@ -1,0 +1,120 @@
+<!-- CALCULATOR -->
+<!-- BY CHRISTIAN JADE PULONG & CHRISTIAN JOASH CARPENTERO -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR</title>
+</head> 
+
+<style> 
+    body{
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100vw;
+        max-width: 100%;
+        max-height: 100%;
+        background-color: rgb(174, 174, 228);
+    }
+
+    .container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        
+    }
+
+    #Calculator{
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: rgb(83, 83, 83);
+        border-radius: 15px;
+        max-width: 500px;
+        overflow: hidden;
+        border: double 20px rgb(85, 20, 20);
+        padding: 10px;
+
+    }
+
+    #display{
+        width: 100%;
+        padding: 20px;
+        font-size: 5rem;
+        text-align: left;
+        border: none;
+        background-color: rgb(68, 64, 64);
+        color: white;
+
+    }
+
+    #keys{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button{
+        width: 100px; 
+        height: 100px;
+        border-radius: 50px;
+        border: none;
+        background-color: rgb(64, 63, 63);
+        color: rgb(193, 188, 188);
+        font-size: 3rem;
+        font-weight: bold;
+        cursor: pointer;
+    } 
+</style>
+<body>
+        <div id="Calculator">
+            <input id="display" readonly>
+            <div id="keys">
+                <button onclick="appendToDisplay('+')">+</button>
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button onclick="appendToDisplay('-')">-</button>
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button onclick="appendToDisplay('*')">X</button>
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button onclick="appendToDisplay('/')">/</button>
+                <button onclick="appendToDisplay('0')">0</button>
+                <button onclick="appendToDisplay('.')">.</button>
+                <button onclick="calculate()">=</button>
+                <button onclick="clearDisplay()">C</button>
+            </div>
+        </div>
+</body>
+
+<script>
+    const display = document.getElementById("display");
+    function appendToDisplay(input){
+        display.value += input;
+    }
+    
+    function clearDisplay(){
+        display.value = "";
+
+    }
+
+    function calculate(){
+        try{
+        display.value = eval(display.value);
+
+        }
+        catch(Error){
+        display.value = "Error"
+        }
+    }
+</script>
+</html>
